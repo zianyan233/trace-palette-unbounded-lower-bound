@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 establishes qualitative unboundedness and the beyond-three consequence; the quantitative estimates are paper proofs.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review.",
+  "doi": "10.5281/zenodo.25225552",
+  "zenodoDoi": "10.5281/zenodo.25225552"
 }
