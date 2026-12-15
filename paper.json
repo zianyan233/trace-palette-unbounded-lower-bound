@@ -1,0 +1,24 @@
+{
+  "title": "Unbounded palettes for distinguishable trace colorings",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "No fixed finite palette satisfies the distinguishable coloring condition for every finite alphabet. The obstruction already occurs in a finite collection of languages consisting of the empty word and some single letters. The paper also bounds the gap between the star-family optimum and the general optimum by 35 colors.",
+  "problemSources": [
+    {
+      "label": "COLT 2026 · Moses Charikar, Jon Kleinberg and Chirag Pabbaraju, §5, p. 13, second open problem",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/charikar26b/charikar26b.pdf#page=13"
+    }
+  ],
+  "verification": "Lean 4.33.1 establishes qualitative unboundedness and the beyond-three consequence; the quantitative estimates are paper proofs.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+}

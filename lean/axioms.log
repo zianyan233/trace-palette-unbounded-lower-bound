@@ -1,6 +1,3 @@
-Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-✔ [877/878] Built TracePalettes (24s)
-Build completed successfully (878 jobs).
 'TracePalettes.many_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TracePalettes.good_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TracePalettes.realize_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -9,4 +6,3 @@ Build completed successfully (878 jobs).
 'TracePalettes.star_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TracePalettes.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TracePalettes.beyond_three' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 8 declarations. Only standard axioms occurred.
