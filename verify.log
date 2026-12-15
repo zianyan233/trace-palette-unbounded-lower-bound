@@ -1,0 +1,6 @@
+Exact heights H(1) = 1, H(2) = 3
+All star colorings by (q, k): {(1, 1): 0, (1, 2): 0, (1, 3): 0, (2, 1): 4, (2, 2): 8, (2, 3): 0}
+Counter recursion: 1012 complete low-rank stages, 128 encoded four-counter words
+H(3) >= 8, 960 packet embeddings rejected, 4083 rank selections, all ray offsets
+All nested pairs on three 12-word universes: 1569750 passed
+PASS

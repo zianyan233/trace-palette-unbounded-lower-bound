@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,67,104}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yuanhongde Wang},
+pdftitle={Unbounded palettes for distinguishable trace colorings}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Star}{\mathcal S}
+\newcommand{\pref}{\operatorname{Pref}}
+\newcommand{\subw}{\preccurlyeq}
+\newcommand{\N}{\mathbb N}
+\newcommand{\sep}{\mathord{\#}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries\color{ink}Unbounded palettes for distinguishable\\trace colorings}
+\author{Yuanhongde Wang\\[-1pt]\small Independent researcher}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Charikar, Kleinberg and Pabbaraju asked for a lower bound beyond three
+colors for the distinguishable coloring condition. We prove that every
+fixed palette fails on a sufficiently large finite alphabet, even for
+languages containing only the empty word and some one-letter words.
+Finite Ramsey thinning turns an arbitrary coloring into a sequence of
+words with a separate root color. Higman's lemma forces a subsequence
+match, hence an indistinguishable strict inclusion. We also show that
+the worst-case palette size for arbitrary languages exceeds the optimum
+for these height-one examples by at most 35. Both quantities are within
+an additive constant of the inverse of an explicit finite word-sequence
+extremal function. A separate Lean proof establishes unboundedness by
+realizing just two compatible tuples.
+\end{abstract}
+
+\section{The question and the answer}
+
+Fix an ordered alphabet $\Sigma$ of size $k\ge 1$. A trace coloring
+assigns to each language $L$ of a collection a map $c_L:\Sigma^*\to P$
+into a common palette. For $x=x_1\cdots x_n$, write
+\[
+  \tr_L(x)=\big(c_L(\eps),c_L(x_1),\ldots,c_L(x_1\cdots x_n)\big).
+\]
+In particular $\tr_L(\eps)=(c_L(\eps))$. The \emph{distinguishable
+coloring condition} of Charikar, Kleinberg and Pabbaraju
+\cite[eq.~(1), Lemma~2]{CKP} requires
+\begin{equation}\label{dcc}
+  L\subsetneq M \quad\Longrightarrow\quad
+  \exists x\in L\quad \tr_L(x)\ne\tr_M(x).
+\end{equation}
+All languages are nonempty. Colorings may depend on the entire collection
+and need satisfy no computational, locality or monotonicity restriction.
+
+Let $d(k)$ be the least palette size sufficient for every countable
+collection, including finite ones. The source gives $d(k)\le k+1$
+and $d(2)=3$ \cite[Lemma~2, Proposition~8]{CKP}. Its second open
+problem in \S5 asks for a lower bound above three. Consider the collection
+\[
+   \Star_k=\{L_S:S\subseteq\Sigma\},\qquad
+   L_S=\{\eps\}\cup\{a:a\in S\},
+\]
+where we identify letters with one-letter words. Write $s(k)$ for
+the minimum palette size on $\Star_k$.
+
+\begin{theorem}\label{main}
+For every finite palette, for all sufficiently large $k$, every trace
+coloring of $\Star_k$ admits $S\subsetneq T$ such that
+$\tr_{L_S}(x)=\tr_{L_T}(x)$ for every $x\in L_S$.
+In particular $s(k)\to\infty$ and $d(k)\to\infty$.
+\end{theorem}
+
+This answers the lower-bound question for \eqref{dcc}. Identification
+in the limit can succeed under weaker conditions
+\cite[Theorem~1]{CKP}. For instance, one can identify finite languages
+by remembering the examples seen so far. In their companion work the
+authors use one common terminal color for all finite languages in a
+scheme for identification \cite[Remarks~1 and~2]{Global}. That color
+leaves every strict inclusion among finite languages indistinguishable.
+
+\section{From stars to subsequences}\label{stars}
+
+Write $u\subw v$ if $u$ can be obtained by deleting positions from $v$
+without reordering. Use $[q]=\{1,\ldots,q\}$ for a palette. Call a
+sequence of pairs $(r_i,w_i)_{0\le i<m}$ \emph{bad} if
+\[
+   r_i\in[q],\quad w_i\in[q]^i,\qquad
+   i<j\ \Longrightarrow\ r_i\ne r_j\ \text{or}\ w_i\not\subw w_j.
+\]
+Thus the root tag is compared separately, and $w_0$ is empty. Let $H(q)$
+be the maximum number $m$ of pairs in a bad sequence.
+
+\begin{lemma}\label{height}
+$H(q)$ is finite, computable and nondecreasing, with $H(q)\ge q$.
+\end{lemma}
+\begin{proof}
+In an infinite bad sequence some tag recurs infinitely often. The words
+at those indices contradict Higman's lemma \cite{Higman} for a finite
+alphabet with equality. For completeness, if an infinite sequence of
+words with no forward subsequence match exists, choose each successive
+word as short as possible while preserving infinite extendibility.
+No word can be empty. Select infinitely many indices $i_0<i_1<\cdots$
+with the same last letter. Keep the prefix strictly before $i_0$ and
+append the selected words with their last letters removed. A match from
+the prefix would persist with the letter restored. A match between
+shortened words persists on restoring the common letter to both.
+Thus this new sequence still has no match, contradicting minimality at
+$i_0$.
+
+The tree of bad sequences is finitely branching, with at most $q^{i+1}$
+choices at index $i$. If it had arbitrarily deep levels, repeatedly
+choosing a child with descendants at unbounded depths would give an
+infinite branch. Consequently exhaustive generation stops at the first
+empty level and computes $H(q)$. Enlarging the palette preserves every
+sequence, and using each tag once gives at least $q$ pairs.
+\end{proof}
+
+For a coloring of $\Star_k$ and $S=\{a_1<\cdots<a_i\}$, record
+\begin{equation}\label{record}
+    R(S)=\big(c_{L_S}(\eps),\ c_{L_S}(a_1)\cdots c_{L_S}(a_i)\big).
+\end{equation}
+There are at most $q^{i+1}$ records on $i$-sets. Say that a set is
+homogeneous by size if the record on its subsets depends only on
+their size.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $q$ and put $L=H(q)$. For all sufficiently large $k$ there is an
+$L$-element set homogeneous by size, by successive applications of the
+finite Ramsey theorem to sizes $1,\ldots,L$. Lemma~\ref{thin} below gives
+a direct proof and an explicit threshold. Size zero is automatic.
+
+The $L+1$ records on this set cannot be bad. Take $i<j$ with equal tags
+and $w_i\subw w_j$. Choose any $j$-subset $T$ of the homogeneous set.
+If positions $p_1<\cdots<p_i$ witness the embedding, take $S$ to consist
+of precisely the letters in those positions of the ordered set $T$.
+Homogeneity gives $R(S)=(r_i,w_i)$. The colors therefore agree on
+$\eps$ and on each actual letter of $S$. These are all the prefixes
+observed from $L_S$. Since $i<j$, this violates \eqref{dcc}.
+\end{proof}
+
+For example, if the two words are $21$ and $3212$ with a common tag,
+the retained letters are the second and third letters of $T$. Without
+homogeneity the colors assigned to those letters in their own two-element
+subset might be different. This is why a chain of arbitrary nested
+subsets does not suffice.
+
+Define the inverse
+\[
+   h(k)=\min\{q\ge1:H(q)>k\}.
+\]
+The strict inequality accounts for the empty subset. We will prove
+the following quantitative refinement.
+\begin{theorem}\label{quant}
+For every $k\ge1$,
+\[
+ h(k)-1\le s(k)\le h(k),\qquad
+ s(k)\le d(k)\le \min\{k+1,h(k)+34\}.
+\]
+In particular, $k\ge H(4)$ suffices to rule out three colors on
+$\Star_k$.
+\end{theorem}
+The bound $s(k)\le h(k)$ follows immediately by reversing
+\eqref{record}. Choose a bad sequence for sizes $0,\ldots,k$ and
+assign its tag and word in increasing letter order at each size.
+Agreement on a strict inclusion would be a forbidden match. Remaining
+colors can be arbitrary. The lower bound requires controlling the cost
+of Ramsey thinning.
+
+\section{Bounding the cost of thinning}\label{cost}
+
+Let $T_0(t)=t$ and $T_{i+1}(t)=2^{T_i(t)}$. First we derive a finite
+Ramsey bound for all relevant sizes at once.
+
+\begin{lemma}\label{thin}
+Suppose $L\ge \max\{5,q\}$. If each subset of size at most $L$ has a
+record as in \eqref{record}, a ground set of size at least
+$T_{3L}(L)$ contains an $L$-set homogeneous by size.
+Without the size assumption on $L$ the same conclusion holds with
+$T_{3L}(\max\{5,q,L\})$.
+\end{lemma}
+\begin{proof}
+Use a common bound $D=q^{L+1}$ on the number of colors for each
+arity. Put $b=\max\{5,q,L\}$. We claim that for arities $1$ through
+$r\le L$, $T_{3r}(b)$ points suffice for a homogeneous $L$-set.
+The case $r=0$ is immediate. Set $t=T_{3(r-1)}(b)$.
+
+First restrict to a largest singleton-color class, losing a factor of
+at most $D$. Then choose $t$ points successively. After choosing a
+point, partition the
+remaining reservoir by the vector, indexed by subsets $S$ of the
+chosen points of size less than $r$, of colors of $S\cup\{x\}$ for
+each remaining point $x$. Keep a largest cell. At most
+$B=D^{2^t}$ cells arise at any step. Starting with $(B+1)^{t+1}$
+points leaves a spare point after the $t$ steps, since a reservoir of
+size $(B+1)^a$ with $a\ge1$ leaves at least $(B+1)^{a-1}$ points.
+Including the initial restriction, this starting size is available. Indeed
+\[
+ \log_2 D+(t+1)\log_2(B+1)
+ \le 2^{2t}+(t+1)\big(1+2^t(L+1)\log_2 q\big)
+ \le 2^{5t}\le 2^{2^t}.
+\]
+Here $t+1,L+1,\log_2 q\le 2^t$ and $5t\le2^t$ for $t\ge5$.
+
+For each $S$ among the $t$ points with $|S|<r$, color $S$ by the
+original color of $S$ extended by the spare point. Any chosen point
+later than every point of $S$ gives the same color, by the thinning
+step at the last point of $S$ when $S$ is nonempty, and by the
+initial restriction when $S$ is empty.
+
+Apply induction on the $t$ points to the induced colors up to arity
+$r-1$. In the resulting $L$-set, the color of any nonempty subset of
+size at most $r$ is the induced color after deleting its last point
+in selection order. Thus it depends only on size. The order used for
+selection need not agree with the fixed alphabet order used to
+compute records.
+\end{proof}
+
+A single extra tag offsets the cost of thinning. The words that use
+this tag need only two letters.
+
+\begin{lemma}\label{tower}
+For $q\ge3$, with $L=H(q)$, we have $H(q+1)\ge T_{3L}(L)$.
+\end{lemma}
+\begin{proof}
+We have $L\ge8$. In order of lengths $0$ through $7$, a witness
+uses three distinct tags on the successive groups
+\[
+     (\eps),\qquad (a,bb),\qquad
+     (aaa,aabb,abbbb,bbbbbb,ccccccc).
+\]
+In the final group the first four words have strictly decreasing
+counts of $a$ and the last word uses only $c$.
+
+We describe a sequence of vectors with $r$ counters and one padding
+coordinate, starting at a total sum of $n$. Each output increases the
+required sum for the next vector by one. Let $B_r(n)$ be the next
+unused sum after the sequence. With zero counters, output $(n)$,
+so $B_0(n)=n+1$. With $r+1$ counters run the first counter from $n$
+down to zero. For each fixed value $j$, if the current required sum
+is $m$, append the entire $r$-counter sequence starting at $m-j$ to
+the fixed coordinate $j$. The counter vectors, ignoring padding,
+strictly decrease lexicographically between outputs. Thus no earlier
+vector is coordinatewise bounded by a later one.
+
+The available suffix sum starts at zero. Each block consumes its
+suffix sequence, and the next decrement of the first counter frees
+one more unit. In particular
+\begin{equation}\label{iterate}
+  t_0=0,\qquad t_{i+1}=B_r(t_i)+1,\qquad
+  B_{r+1}(n)=t_{n+1}-1=B_r(t_n).
+\end{equation}
+The subtraction removes the fictitious decrement after the last block.
+This gives $B_1(n)=2n+1$ and $B_2(n)=2^{n+2}-3$.
+Since $B_2(x)\ge2^x$, the $n+1$ applications in \eqref{iterate}
+give $B_3(n)\ge T_n(1)$, hence also $B_3(n)\ge 2^n$.
+For $r=3$ we have $t_1=B_3(0)+1=2$ and
+$t_{i+1}\ge 2^{t_i}$. Induction gives $t_n\ge T_n(1)$ for $n\ge1$.
+Take $n=L-4$. Then $T_{L-4}(1)\ge 4L$ for $L\ge8$, by induction
+from $T_4(1)=65536$. Consequently
+\[
+   B_4(L-4)=B_3(t_{L-4})\ge T_{4L}(1)\ge T_{3L}(L),
+\]
+using $T_L(1)\ge L$ in the last step.
+
+Append to a maximum bad sequence for $q$ a block with a fresh tag.
+At the successive indices beginning at $L$ use the four-counter
+sequence just constructed, encoding a vector by
+\[
+      a^{v_1}b\,a^{v_2}b\,a^{v_3}b\,a^{v_4}b\,a^{v_5}.
+\]
+The initial length is $L-4+4=L$. All four separators must match
+in any embedding, forcing every run length to be weakly larger in
+the later word. This contradicts the counter decrease. The tag
+excludes matches from the original sequence. The resulting number
+of pairs is $B_4(L-4)+4$, as required.
+\end{proof}
+
+If $q=s(k)\ge3$, the proof of Theorem~\ref{main} and the two lemmas
+give
+\[
+    k<T_{3H(q)}(H(q))\le H(q+1).
+\]
+Thus $h(k)\le q+1$. For $q=2$, the root on all nonempty subsets must
+avoid the empty subset's root, hence is fixed. At each letter the
+color on every strict superset of its singleton must differ from
+its singleton color, hence is fixed too. A pair inside a triple
+would have identical traces, so $k\le2$ and $h(k)\le2$ by the first
+two groups of the displayed witness. One color fails already for
+$k=1$. This proves the lower bound in Theorem~\ref{quant}.
+
+\section{An upper bound for unrestricted languages}\label{upper}
+
+Take $q=h(k)$ and fix a bad sequence $(r_i,w_i)$ for $0\le i\le k$.
+The record at a branching prefix will be distributed among its
+children. The difficulty is that a child may itself have to distribute
+a record. We reserve its first child to carry the incoming symbol
+farther down the tree. Marking the second child lets us recognize
+when the first child has changed.
+
+For a nonempty language $L$ let $\pref(L)$ consist of all prefixes of
+words of $L$, including $\eps$. Call these nodes live. A node's
+children are its live one-letter extensions, ranked starting at one
+in alphabet order. Write $d$ for their number. The acceptance bit
+at a live node $x$ is $\mathbf 1[x\in L]$. Every live leaf accepts.
+The root is never a second child.
+
+\paragraph{Propagation.}
+Each live node has a symbol in $A=[q]\cup\{\sep\}$, with
+$\sep$ a fresh separator. Give the root symbol $1$. At each internal
+node, send its own symbol to child one and the default symbol $1$ to
+child two if present. If $d=3$, send $1$ to child three as well.
+For $d\ge4$, the symbols for children $3,\ldots,d$, in order,
+are the $d-2$ letters of
+\begin{equation}\label{packet}
+     r_{d-4}\ \sep\ w_{d-4}.
+\end{equation}
+This recursion is by depth and assigns symbols even on infinite trees.
+
+\paragraph{Visible colors.}
+Fix a bijection $\rho:A\to\{0,\ldots,q\}$. The following three
+kinds of colors are disjoint.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Node & Visible information & Colors\\
+\midrule
+Leaf of rank two & Special marker & $1$\\
+Other leaf & Its symbol & $q+1$\\
+Internal & Degree category, acceptance, second-child flag, bit & $32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The degree category is $\min(d,4)$, and the last bit at depth $j$
+with symbol $a$ is $\mathbf 1[j\bmod(q+1)=\rho(a)]$. Off the live
+tree choose any existing color. The palette has size $q+34$.
+In particular a second child is visibly marked whether it is internal
+or a leaf.
+
+\begin{lemma}\label{read}
+Suppose $L\subseteq M$ and colors agree at every node of $\pref(L)$.
+At any such node which is not a second child in $L$, the two
+assigned symbols agree.
+\end{lemma}
+\begin{proof}
+At any internal node of the smaller tree, both first children
+coincide. Indeed, if its degree is one, the degree category forces
+degree one in both trees. Otherwise its second child stays second
+by the visible marker. The old first child is still present and
+precedes that child, so it is still first.
+
+Now follow first children starting from the node of interest. The path
+is common to both trees and carries the respective starting symbols
+unchanged. If it ends, the final node is a leaf in both trees and
+is not a second child, so its visible color gives the symbol.
+If the path continues forever, any $q+1$ consecutive depths on it
+contain exactly one marked residue for each starting symbol. Equality
+of all these bits implies equality of symbols.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{quant}]
+Suppose $L\subseteq M$ and all traces agree on $L$. Every node of
+$\pref(L)$ is read on some such trace, so Lemma~\ref{read} applies.
+Degrees at corresponding live nodes of the smaller tree can only
+increase. If a degree increases from $d$ to $e$, the visible
+categories force $4\le d<e$. Each old child of rank at least three
+has new rank at least three, and their relative order is unchanged.
+By Lemma~\ref{read}, their symbols agree. Thus the word in
+\eqref{packet} for $d$ embeds in that for $e$. The unique separator
+must match, forcing $r_{d-4}=r_{e-4}$ and
+$w_{d-4}\subw w_{e-4}$, which is impossible.
+
+The trees coincide, since a first new live prefix would increase its
+parent's degree. Their acceptance bits agree at internal nodes and
+all leaves accept. Hence $L=M$. This establishes \eqref{dcc} with
+$q+34$ colors, simultaneously for every nonempty language. Together
+with \cite[Lemma~2]{CKP} and the star bounds this proves the theorem.
+\end{proof}
+
+\clearpage
+\section{Formal proof and exact checks}
+
+The Lean~4 development proves Theorem~\ref{main} for every finite
+palette, including the eventual quantifier over alphabet sizes.
+Here is the alternate argument it uses. Assume there are successful
+assignments at alphabet sizes $K(n)\ge n$ for all $n$. Use a fixed
+ultrafilter on $\N$ extending the cofinite filter. For each arity $i$,
+take successive ultrafilter quantifiers over $i$ letters and finally
+over $n$. For a tuple record the root color and the colors in tuple
+order on its star in the $K(n)$-letter alphabet. For out-of-range
+letters use arbitrary defaults. There are finitely many possible
+records at each arity, so one record holds under the iterated
+quantifier. By Higman's lemma, two arities have matching tags and
+a subsequence embedding.
+
+Realize these two records jointly by reading that embedding from
+left to right. At a retained position intersect the two large sets
+of possible next letters. At a skipped position advance only the
+larger tuple. At each step require the next letter to exceed the
+previous one. In the end intersect the two large sets of possible
+$n$ and require $n$ to exceed the sum of the chosen letters.
+This gives one finite alphabet on which the actual letters match
+at all retained positions. The resulting strict inclusion violates
+\eqref{dcc}. Only finite intersections were needed.
+
+The formal statement \texttt{TracePalettes.unbounded} uses lists of
+letters in $\mathrm{Fin}(k)$ and the list of all initial segments for
+a trace. The proof imports Mathlib's Higman lemma. The quantitative
+refinement, Theorem~\ref{quant}, is proved on paper. The accompanying
+exact checks enumerate small bad-sequence trees and star colorings,
+test the counter construction, and compare all strict inclusions on
+three finite word universes using the coloring of \S\ref{upper}.
+The exact least alphabet size forcing four colors remains undetermined.
+
+\paragraph{Scale of the result.}
+The computable threshold $H(4)$ is a sufficient bound, far beyond
+the sizes needed to test the individual proof steps. The finite
+checks include all two-color assignments on stars of size up to
+three letters, as well as $1{,}569{,}750$ strict inclusions for the
+upper construction. The two proofs of unboundedness both avoid
+enumeration at the threshold.
+
+\paragraph{Acknowledgment.}
+AI assistance was used in developing, drafting, formalizing and
+reviewing this independent preprint.
+
+\begin{thebibliography}{9}
+\bibitem{CKP}
+M.~Charikar, J.~Kleinberg and C.~Pabbaraju.
+\href{https://proceedings.mlr.press/v336/charikar26b.html}{Language
+identification with succinct machine-independent traces}.
+\emph{Proceedings of the 39th Conference on Learning Theory},
+PMLR \textbf{336} (2026), 1054--1074.
+
+\bibitem{Global}
+M.~Charikar, J.~Kleinberg and C.~Pabbaraju.
+\href{https://arxiv.org/abs/2607.11606}{Globally consistent coloring
+schemes for language identification}. arXiv:2607.11606 (2026).
+
+\bibitem{Higman}
+G.~Higman.
+\href{https://doi.org/10.1112/plms/s3-2.1.326}{Ordering by divisibility
+in abstract algebras}. \emph{Proceedings of the London Mathematical
+Society} (3) \textbf{2} (1952), 326--336.
+\end{thebibliography}
+\end{document}
